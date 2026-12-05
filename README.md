@@ -1,143 +1,112 @@
-# Land Monitoring System for Panchayat Officers
+# 🛰️ Rural Land Monitoring System
 
-A prototype system for monitoring government land encroachment using satellite imagery comparison and interactive mapping.
+**AI-Powered Satellite Monitoring for Panchayat Officials**
 
-## Features
+A low-cost system using satellite imagery, AI and GIS to monitor rural public lands, detect potential encroachment and alert Panchayat officials for verification.
 
-- **Interactive Map**: Google Maps-like interface to explore village land parcels
-- **Satellite Imagery Comparison**: Compare images from different dates to detect changes
-- **Automated Alerts**: Get notified when potential encroachment is detected
-- **Case Management**: Multi-step verification workflow (Detected → Under Review → Verified → Action Taken)
-- **Report Generation**: Create and export PDF reports with imagery comparisons
-- **User Authentication**: Role-based access control for officers and admins
+---
 
-## Tech Stack
+## 🎯 Core Concept
 
-- **Frontend**: React 18 + TypeScript, Material-UI, Leaflet.js, React Query
-- **Backend**: Node.js + Express, JWT Authentication
-- **Database**: In-memory mock data (no database setup required for prototype)
+This system protects public resources by:
+1. **Monitoring** government land using satellite imagery
+2. **Detecting** unauthorized changes with AI comparison
+3. **Alerting** Panchayat officers automatically
+4. **Enabling** quick field verification and action
 
-## Quick Start
+---
 
-### Prerequisites
+## 🚀 Quick Start
 
-- Node.js 18+
-- npm or yarn
+### Run the Application
 
-### Backend Setup
+**Double-click `start.bat`** or run manually:
 
 ```bash
+# Terminal 1 - Backend
 cd backend
-npm install
-npm run dev
-```
+node src/server.js
 
-Backend runs on http://localhost:5000
-
-### Frontend Setup
-
-```bash
+# Terminal 2 - Frontend  
 cd frontend
-npm install
-npm run dev
+npx vite --port 5173
 ```
 
-Frontend runs on http://localhost:3000
+**Access:** http://localhost:5173
 
-### Login Credentials
+**Login:** 
+- Username: `admin` Password: `admin123`
+- Username: `officer1` Password: `officer123`
 
-- **Admin**: username: `admin`, password: `admin123`
-- **Officer 1**: username: `officer1`, password: `officer123`
-- **Officer 2**: username: `officer2`, password: `officer123`
+---
 
-## Project Structure
+## ✨ Two Simple Sections
+
+### 1️⃣ **Monitoring System**
+- Interactive village map with government land boundaries
+- Color-coded parcels: Green (Clear), Red (Encroached), Orange (Under Review)
+- Shows how satellite AI detects changes and generates alerts
+- Real-time status of monitored lands
+
+### 2️⃣ **Panchayat Portal**
+- Incoming alerts with location, affected area and detection date
+- Review alerts and schedule field visits
+- Update status: Reviewed / Confirmed Encroachment
+- Download reports for official records
+
+---
+
+## 🔄 Simple Workflow
+
+```
+Satellite Image → AI Detects Change → Alert Generated → 
+Officer Reviews → Field Visit → Status Update → Report
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React + Material-UI + Leaflet Maps
+- **Backend:** Node.js + Express
+- **Data:** Mock satellite data (no database needed)
+
+---
+
+## 📦 What's Included
+
+- 15 government land parcels across 3 Indian villages
+- 3 AI-generated encroachment alerts 
+- Simple 2-section interface
+- Professional, easy-to-understand UI
+
+---
+
+## 🎓 For Demonstration
+
+This prototype shows:
+- How satellite monitoring works
+- How AI detects unauthorized land use
+- How Panchayat officers receive and act on alerts
+- Complete workflow from detection to action
+
+**Purpose:** Promote social justice and protect public resources (LSDG Theme 7)
+
+---
+
+## 📝 Project Structure
 
 ```
 demo1/
-├── backend/
-│   ├── src/
-│   │   ├── server.ts          # Express server entry point
-│   │   ├── routes/            # API route handlers
-│   │   │   ├── auth.routes.ts
-│   │   │   ├── parcel.routes.ts
-│   │   │   ├── alert.routes.ts
-│   │   │   ├── case.routes.ts
-│   │   │   ├── report.routes.ts
-│   │   │   └── dashboard.routes.ts
-│   │   ├── data/
-│   │   │   └── mockData.ts    # Mock data for prototype
-│   │   └── types/
-│   │       └── index.ts       # TypeScript interfaces
-│   ├── package.json
-│   └── tsconfig.json
-│
-├── frontend/
-│   ├── src/
-│   │   ├── App.tsx            # Main app component
-│   │   ├── main.tsx           # React entry point
-│   │   ├── pages/             # Page components
-│   │   │   ├── Login.tsx
-│   │   │   ├── Dashboard.tsx
-│   │   │   ├── MapView.tsx
-│   │   │   ├── Alerts.tsx
-│   │   │   ├── Cases.tsx
-│   │   │   └── Reports.tsx
-│   │   └── components/
-│   │       └── Layout.tsx     # App layout with sidebar
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.ts
-│
-└── README.md
+├── backend/src/server.js       # API with mock data
+├── frontend/src/
+│   ├── App.tsx                 # Main app
+│   └── pages/
+│       ├── Login.tsx           # Login page
+│       └── MainApp.tsx         # 2-section interface
+└── start.bat                   # Quick launcher
 ```
 
-## API Endpoints
+---
 
-### Authentication
-- `POST /api/auth/login` - Login user
-- `GET /api/auth/me` - Get current user
-
-### Land Parcels
-- `GET /api/parcels` - List all parcels
-- `GET /api/parcels/:id` - Get parcel details
-
-### Alerts
-- `GET /api/alerts` - List alerts
-- `GET /api/alerts/:id` - Get alert details
-- `PATCH /api/alerts/:id/status` - Update alert status
-
-### Cases
-- `GET /api/cases` - List cases
-- `GET /api/cases/:id` - Get case details
-- `PATCH /api/cases/:id/status` - Update case status
-- `POST /api/cases/:id/assign` - Assign case to officer
-
-### Reports
-- `GET /api/reports` - List reports
-- `POST /api/reports` - Create report
-- `POST /api/reports/:id/generate` - Generate PDF
-
-### Dashboard
-- `GET /api/dashboard/stats` - Get statistics
-
-## Mock Data
-
-The prototype uses realistic mock data:
-- 5 villages in different states of India
-- 15 land parcels across villages
-- 5 alerts with different severity levels
-- 3 cases in various workflow states
-- 3 user accounts
-
-## License
-
-MIT
-
-## Note
-
-This is a prototype system with mock data. For production use:
-- Add PostgreSQL database with PostGIS
-- Integrate real satellite imagery APIs
-- Implement actual change detection algorithms
-- Add proper authentication and authorization
-- Set up file storage for reports and images
+**Built for:** Panchayat Land Protection & Social Justice 🌾

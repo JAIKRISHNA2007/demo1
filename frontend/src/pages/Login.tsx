@@ -24,12 +24,17 @@ export default function Login() {
   }
 
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', bgcolor: '#f5f5f5' }}>
-      <Card sx={{ maxWidth: 400, width: '100%', mx: 2 }}>
+    <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', bgcolor: '#e8f5e9' }}>
+      <Card sx={{ maxWidth: 450, width: '100%', mx: 2, boxShadow: 4 }}>
         <CardContent sx={{ p: 4 }}>
-          <Typography variant="h5" gutterBottom align="center">Panchayat Land Monitoring</Typography>
-          <Typography variant="body2" color="textSecondary" gutterBottom align="center" sx={{ mb: 3 }}>
-            Demo: admin/admin123 or officer1/officer123
+          <Typography variant="h4" gutterBottom align="center" sx={{ fontWeight: 600, color: '#2e7d32' }}>
+            🛰️ Rural Land Monitoring
+          </Typography>
+          <Typography variant="body1" color="textSecondary" gutterBottom align="center" sx={{ mb: 1 }}>
+            AI-Powered Satellite Monitoring for Panchayat
+          </Typography>
+          <Typography variant="body2" color="textSecondary" gutterBottom align="center" sx={{ mb: 3, fontSize: '0.85rem' }}>
+            Login: admin/admin123 or officer1/officer123
           </Typography>
           
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}

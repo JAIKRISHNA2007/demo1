@@ -3,20 +3,15 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ThemeProvider, createTheme } from '@mui/material/styles'
 import CssBaseline from '@mui/material/CssBaseline'
 import Login from './pages/Login'
-import Dashboard from './pages/Dashboard'
-import MapView from './pages/MapView'
-import Alerts from './pages/Alerts'
-import Cases from './pages/Cases'
-import Reports from './pages/Reports'
-import Layout from './components/Layout'
+import MainApp from './pages/MainApp'
 
 const queryClient = new QueryClient()
 
 const theme = createTheme({
   palette: {
-    primary: { main: '#1976d2' },
-    secondary: { main: '#dc004e' },
-    background: { default: '#f5f5f5' }
+    primary: { main: '#2e7d32' },
+    secondary: { main: '#ed6c02' },
+    background: { default: '#fafafa' }
   }
 })
 
@@ -30,13 +25,7 @@ function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/login" element={!token ? <Login /> : <Navigate to="/" />} />
-            <Route path="/" element={token ? <Layout /> : <Navigate to="/login" />}>
-              <Route index element={<Dashboard />} />
-              <Route path="map" element={<MapView />} />
-              <Route path="alerts" element={<Alerts />} />
-              <Route path="cases" element={<Cases />} />
-              <Route path="reports" element={<Reports />} />
-            </Route>
+            <Route path="/" element={token ? <MainApp /> : <Navigate to="/login" />} />
           </Routes>
         </BrowserRouter>
       </ThemeProvider>
